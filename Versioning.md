@@ -18,6 +18,8 @@ This shows the version and the tag Stable. This is already done, and nothing new
     expansionVersion = "703519"
 This signifies that it is still a development release with `tag="git"`, but that the release is for Singularity and it reports the version for the SiSi server it corresponds to. `version` should still be 1 increment above current stable release.
 
+can append "-#" to end of singularity version (and release tag) to trigger a new notification (in case there are multiple releases for the same version)
+
 ## Algorithm
 1. Check GitHub for release info.
 2. If latest release is a pre-release and we've chosen to suppress them, then increment release count by 1 and continue loop
