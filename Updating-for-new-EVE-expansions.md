@@ -1,14 +1,15 @@
 **Note: this document is meant for developers. If you have no interest in pyfa development, then this doesn't offer you much**
 
-Each time EVE is updated, pyfa may need to be updated too. This document covers only the most basic activities - sometimes more work needed to update pyfa properly.
+Each time EVE is updated, pyfa may need to be updated too. This document covers only the most basic activities. Please remember that sometimes more work is needed to update pyfa properly.
 ### Extract data from the client
-Use [Phobos](https://github.com/DarkFenX/Phobos) for this task. Generic data is extracted using this command:
+Launch EVE client, make sure it is updated. Log in, open market window, tab with market tree to cache it.
+Use [Phobos](https://github.com/DarkFenX/Phobos) for actual data extraction:
 
-run string TBD
+> $ python dumpToJson.py --eve="~/.wine_eve/drive_c/Program Files/CCP/EVE/" --cache="~/.wine_eve/drive_c/users/"$USER"/Local Settings/Application Data/CCP/EVE/c_program_files_ccp_eve_tranquility/" --json=~/Desktop/phobos_dump_tq --tables="dgmattribs|dgmeffects|dgmtypeattribs|dgmtypeeffects|dgmunits|icons|invcategories|invgroups|invmetagroups|invmetatypes|invtypes|marketProxy()_GetMarketGroups()"
 
 For now, additional step is needed to extract traits data:
 
-run string TBD
+> $ python dumpTraits.py --eve="~/.wine_eve/drive_c/Program Files/CCP/EVE/" --cache="~/.wine_eve/drive_c/users/"$USER"/Local Settings/Application Data/CCP/EVE/c_program_files_ccp_eve_tranquility/" --json=~/Desktop/phobos_dump_tq
 
 ### Convert data to sqlite database
 
