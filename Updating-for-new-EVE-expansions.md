@@ -13,9 +13,9 @@ For now, additional step is needed to extract traits data:
 
 ### Convert data to sqlite database
 
-Using jsonToSql script, convert data into suitable to pyfa format:
+Using eos/utils/scripts/jsonToSql.py script, convert data into suitable to pyfa format:
 
-run string TBD
+> $ python jsonToSql.py --json=~/Desktop/phobos_dump_tq/ --db=sqlite:////home/$USER/Desktop/eve.db
 
 ### Find out what has been changed
 Using itemDiff script, compare existing and new databases:
