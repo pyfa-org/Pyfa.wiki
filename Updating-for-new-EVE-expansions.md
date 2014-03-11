@@ -18,10 +18,10 @@ Using eos/utils/scripts/jsonToSql.py script, convert data into suitable to pyfa 
 > $ python jsonToSql.py --json=~/Desktop/phobos_dump_tq/ --db=sqlite:////home/$USER/Desktop/eve.db
 
 ### Find out what has been changed
-Using itemDiff script, compare existing and new databases:
+Usingeos/utils/scripts/itemDiff.py script, compare existing and new databases:
 
-run string TBD
+> $ python3 itemDiff.py --old=../../../staticdata/eve.db --new=~/Desktop/eve.db > ~/Desktop/diff
 
 If output file is empty, then pyfa update is not needed at all. Else, use output file as your guidance for updating pyfa.
 
-TBD output file format and actions related to it
+### Actual pyfa update
