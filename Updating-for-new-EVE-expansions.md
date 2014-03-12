@@ -141,7 +141,7 @@ Just make full phobos data dump for it and fix paths, and you should be fine. No
 
 It shows that this effect is completely passive (applied regardless of item state), it takes value of shipBonusMF2 attribute and boosts (multiplies by 1 + value/100) attribute speed of all items which have skill Missile Launcher Operation in its skill requirements (as root node of skill requirement tree). Target attribute is stacking penalizable, but here it doesn't make any difference, because attribute modifications coming from ship are immune to stacking penalty. Now, let's implement an effect:
 
-    dfx@kreo:~/src/eve/pyfa$ cat eos/effects/shipmissilerofmf2.py
+    $ cat eos/effects/shipmissilerofmf2.py
     type = "passive"
     def handler(fit, ship, context):
         level = fit.character.getSkill("Minmatar Frigate").level
