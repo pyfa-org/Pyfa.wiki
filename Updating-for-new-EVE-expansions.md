@@ -18,7 +18,7 @@ Using eos/utils/scripts/jsonToSql.py script, convert data into suitable to pyfa 
 > $ python jsonToSql.py --json=~/Desktop/phobos_dump_tq/ --db=sqlite:////home/$USER/Desktop/eve.db
 
 ### Find out what has been changed
-Usingeos/utils/scripts/itemDiff.py script, compare existing and new databases:
+Using eos/utils/scripts/itemDiff.py script, compare existing and new databases:
 
 > $ python3 itemDiff.py --old=../../../staticdata/eve.db --new=~/Desktop/eve.db > ~/Desktop/diff
 
