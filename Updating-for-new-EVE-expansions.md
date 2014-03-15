@@ -148,5 +148,11 @@ It shows that this effect is completely passive (applied regardless of item stat
         fit.modules.filteredItemBoost(lambda mod: mod.item.requiresSkill("Missile Launcher Operation"),
                                       "speed", ship.getModifiedItemAttr("shipBonusMF2") * level)
 
+After you've finished writing new effects, remove effects which are no longer used. You can identify them using eos/utils/scripts/effectUsedBy.py script:
+
+> $ python3 effectUsedBy.py --database=../../../staticdata/eve.db
+
+It also goes through effects' .py files and prints by which items this effect is used, which eases maintenance and testing.
+
 #### Market overrides
 Pyfa does not show vanity variations of ships. This time, few were added, e.g. Incursus Aliastra Edition. Open service/market.py and add it to ITEMS_FORCEPUBLISHED dictionary as key with False value. Pyfa won't see them this way. There're multiple other settings to control what's shown and where, but they are pretty much self-explanatory.
