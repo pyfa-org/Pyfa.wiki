@@ -177,4 +177,4 @@ Switch current working directory to eos/utils/scripts/ of your main working copy
 > $ python nighty.py --base=~/src/eve/github/pyfa_ro/ --skeleton=~/src/eve/github/pyfa_skeletons/mac/ --destination=~/Desktop/
 > $ python nighty.py --base=~/src/eve/github/pyfa_ro/ --skeleton=~/src/eve/github/pyfa_skeletons/src/ --destination=~/Desktop/
 
-Repack them into zip files for maximum flexibility. Make sure to put pyfa's folder into archive, not its contents, as some decompressors may produce undesirable results (e.g. put all these files on the desktop if it was target directory). Naming conventions are pyfa-<version>-<lowercased expansionName>-<expansionVersion>-<platform>.zip. You can check already released versions for examples.
+Repack them into zip files for maximum flexibility. Make sure to put pyfa's folder into archive, not its contents, as some decompressors may produce undesirable results (e.g. put all these files on the desktop if it was target directory). Naming conventions are `pyfa-<version>-<lowercased expansionName>-<expansionVersion>-<platform>.zip`. You can check already released versions for examples.
