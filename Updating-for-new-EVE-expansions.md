@@ -156,3 +156,6 @@ It also goes through effects' .py files and prints by which items this effect is
 
 #### Market overrides
 Pyfa does not show vanity variations of ships. This time, few were added, e.g. Incursus Aliastra Edition. Open service/market.py and add it to ITEMS_FORCEPUBLISHED dictionary as key with False value. Pyfa won't see them this way. There're multiple other settings to control what's shown and where, but they are pretty much self-explanatory.
+
+#### Versioning
+Open config.py and update version, tag, expansionName nad expansionVersion variables according to [versioning guidelines](Versioning).
