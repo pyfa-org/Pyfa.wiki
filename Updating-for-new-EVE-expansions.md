@@ -165,6 +165,7 @@ Open config.py and update version, tag, expansionName nad expansionVersion varia
 To make distributives for all 3 platforms, you will need clean version of pyfa and its skeletons. It might be good idea to store them in separate folder:
 
 > $ git clone https://github.com/DarkFenX/Pyfa.git
+
 > $ git clone https://github.com/DarkFenX/Pyfa-skel.git
 
 Each time before you're going to make distributive, make sure these copies are updated, are on correct branch, and run `git clean -fdx` in both.
@@ -174,7 +175,9 @@ Each time before you're going to make distributive, make sure these copies are u
 Switch current working directory to eos/utils/scripts/ of your main working copy (not the read-only clean variants), and run following commands:
 
 > $ python nighty.py --base=~/src/eve/github/pyfa_ro/ --skeleton=~/src/eve/github/pyfa_skeletons/win/ --destination=~/Desktop/
+
 > $ python nighty.py --base=~/src/eve/github/pyfa_ro/ --skeleton=~/src/eve/github/pyfa_skeletons/mac/ --destination=~/Desktop/
+
 > $ python nighty.py --base=~/src/eve/github/pyfa_ro/ --skeleton=~/src/eve/github/pyfa_skeletons/src/ --destination=~/Desktop/
 
 Repack them into zip files for maximum flexibility. Make sure to put pyfa's folder into archive, not its contents, as some decompressors may produce undesirable results (e.g. put all these files on the desktop if it was target directory). Naming conventions are `pyfa-<version>-<lowercased expansionName>-<expansionVersion>-<platform>.zip`. You can check already released versions for examples.
