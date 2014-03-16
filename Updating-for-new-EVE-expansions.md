@@ -181,3 +181,6 @@ Switch current working directory to eos/utils/scripts/ of your main working copy
 > $ python nighty.py --base=~/src/eve/github/pyfa_ro/ --skeleton=~/src/eve/github/pyfa_skeletons/src/ --destination=~/Desktop/
 
 Repack them into zip files for maximum flexibility. Make sure to put pyfa's folder into archive, not its contents, as some decompressors may produce undesirable results (e.g. put all these files on the desktop if it was target directory). Naming conventions are `pyfa-<version>-<lowercased expansionName>-<expansionVersion>-<platform>.zip`. You can check already released versions for examples.
+
+#### Generating distributives
+Use Inno Setup with [https://gist.github.com/narthollis/7559411](this script) to generate an installer for eve. You will need windows machine for this - put script in your current folder, put 'pyfa' folder there too, bump version in script itself and run it. Rename generated file according to conventions which were described earlier.
