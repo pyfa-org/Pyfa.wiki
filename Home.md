@@ -1,5 +1,6 @@
 ## User Guides
 * [HTML Export](HTML-Export)
+* [Pyfa FAQ](FAQ)
 
 
 ## Developer resources
