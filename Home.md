@@ -1,5 +1,6 @@
 ## User Guides
 * [HTML Export](HTML-Export)
+* [Importing / Exporting options](Import-and-Export)
 * [Pyfa FAQ](FAQ)
 
 
