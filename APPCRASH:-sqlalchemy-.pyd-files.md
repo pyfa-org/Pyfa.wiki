@@ -19,7 +19,7 @@ Throughout the years there have been reports from some folks of Pyfa randomly cr
     Additional Information 4:	0a9e372d3b4ad19135b953a78882e789
     - -
 
-See (https://github.com/DarkFenX/Pyfa/issues/6#issuecomment-27734372)[here] for possible reasons why this is happening (tl;dr: the module that Pyfa ships with is corrupt and needs to be rebuilt)
+See https://github.com/DarkFenX/Pyfa/issues/6#issuecomment-27734372 for possible reasons why this is happening (tl;dr: the module that Pyfa ships with is corrupt and needs to be rebuilt)
 
 In the meantime, it should be safe to remove the offending files from the Pyfa directory:
 * `sqlalchemy.cresultproxy.pyd`
