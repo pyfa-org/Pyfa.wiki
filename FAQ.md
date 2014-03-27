@@ -23,7 +23,7 @@ Double check  everything - fitting, skills, implants, boosters, gang links, etc.
 ##### Requirements for Running Pyfa From Source
 * [Python 2.7](http://www.python.org/)
 * [wxPython 2.8](http://sourceforge.net/projects/wxpython/files/wxPython/2.8.12.1/) (later versions do not work)
-* [SQLAlchemy](http://www.sqlalchemy.org/
+* [SQLAlchemy](http://www.sqlalchemy.org/)
 * [dateutil](https://labix.org/python-dateutil) (used for update notifications)
 * [Matplotlib](http://matplotlib.sourceforge.net/)* (for some Linux distributions, you may need to install separate wxPython bindings, such as `python-matplotlib-wx`)
 * [NumPy](http://numpy.scipy.org/)*
