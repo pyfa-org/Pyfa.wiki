@@ -1,5 +1,6 @@
 ## User Guides
-* [HTML Export](HTML-Export)
+* Feature: [HTML Export](HTML-Export)
+* Feature: [Visual Racks](Visual-Racks)
 * [Importing / Exporting options](Import-and-Export)
 * [Pyfa FAQ](FAQ)
 * [Getting Latested Development Version](Pyfa-devel)
