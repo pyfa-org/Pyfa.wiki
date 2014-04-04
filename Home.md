@@ -3,7 +3,7 @@
 * Feature: [Visual Racks](Visual-Racks)
 * [Importing / Exporting options](Import-and-Export)
 * [Pyfa FAQ](FAQ)
-* [Getting Latested Development Version](Pyfa-devel)
+* [Getting Latest Development Version](Pyfa-devel)
 * [APPCRASH](APPCRASH-sqlalchemy-.pyd-files)
 
 ### Developer resources
