@@ -1,3 +1,6 @@
+### Bug Reporting
+Please see [Bug Reporting](Bug-Reporting) for information on proper bug reporting.
+
 ### User Guides
 * Feature: [HTML Export](HTML-Export)
 * Feature: [Visual Racks](Visual-Racks)
