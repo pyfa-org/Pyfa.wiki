@@ -1,6 +1,6 @@
 The number one cause of "bugs" in Pyfa is simply user error. You meant to fit the meta 5 instead of the meta 0. You forgot to update your skills. You forgot that there are fleet boosts being applied to the fit, or that you have a Wormhole effect projected. Please double check your fit, your skills, and anything that may affect these attributes. Also make sure that Pyfa is updated to the latest version.
 
-Now that we have determined that what you're experiencing is unexpected, please see below how to proceed:
+Now that we have determined that what you're experiencing is indeed unexpected, please see below how to proceed:
 
 ### Fit calculations
 Please be as descriptive as possible. This is not descriptive:
