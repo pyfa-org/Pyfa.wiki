@@ -13,7 +13,6 @@ The EVE client can export saved fits directly to `.xml` files on the players com
 ### DNA
 The DNA format is mostly used by the EVE client as a way of sharing a fit using as little space as possible, however you may run into it from time to time when one-liners are preferred.
 
-<!--
 ### Chat Channel
 
 Pyfa supports importing both fits and linked killmails from chat. Simply `Right Click > Copy` from any EVE chat channel and paste fitting into Pyfa
@@ -24,7 +23,9 @@ Pyfa supports importing both fits and linked killmails from chat. Simply `Right 
 
 Pyfa also supports importing with CREST public links, as found in the killmail dropdown menu.
 
--->
+### Fitting Window
+todo: document. sorry!
+
 ## Exporting
 
 Exporting your fits is just as easy as importing. Find a fitting you want to export, hit `Ctrl+C`, and you'll be presented with options to export. The format you choose will be copied to your clipboard
