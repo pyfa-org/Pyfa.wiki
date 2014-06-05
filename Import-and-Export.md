@@ -29,7 +29,7 @@ Importing from CREST public links is supported. These links can be found in the 
 
 Pyfa also supports importing from fit copied from fitting window, however it's a bit unintuitive as this does not copy the ship information, only the modules. Follow these steps:
 
-1. Browse to the ship which you want to import the fit for (example image above: Sabre)
+1. In pyfa, browse to the ship which you want to import the fit for
 2. Create new fit or select blank fit. If you select a fit with modules, Pyfa will make a new fit.
 3. Select any module in the fitting window, Ctrl+A to select all, then Ctrl+C to copy. This copies the modules to the clipboard.
 4. With the fit open in pyfa, paste modules into pyfa with Ctrl+V.
