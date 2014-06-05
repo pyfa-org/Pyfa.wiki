@@ -33,6 +33,7 @@ Pyfa also supports importing from fit copied from fitting window, however it's a
 2. Create new fit or select blank fit. If you select a fit with modules, Pyfa will make a new fit.
 3. Select any module in the fitting window, Ctrl+A to select all, then Ctrl+C to copy. This copies the modules to the clipboard.
 4. With the fit open in pyfa, paste modules into pyfa with Ctrl+V.
+
 ## Exporting
 
 Exporting your fits is just as easy as importing. Find a fitting you want to export, hit `Ctrl+C`, and you'll be presented with options to export. The format you choose will be copied to your clipboard
