@@ -172,7 +172,7 @@ Each time before you're going to make distributive, make sure these copies are u
 
 #### Generating distributives
 
-Switch current working directory to eos/utils/scripts/ of your main working copy (not the read-only clean variants), and run following commands:
+Switch current working directory to eos/utils/scripts/ of your main working copy (not the read-only clean variants), and run following commands: (not that windows will strip permissions from Mac build and break the package, it's best to do this in Linux or Mac)
 
 > $ python nighty.py --base=~/src/eve/github/pyfa_ro/ --skeleton=~/src/eve/github/pyfa_skeletons/win/ --destination=~/Desktop/
 
