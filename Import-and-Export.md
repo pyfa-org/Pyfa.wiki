@@ -8,7 +8,7 @@ EVE Fitting Tool (EFT) pioneered this particular format which has grown to be th
 In addition to the EFT format, Pyfa can read the `.cfg` files that EFT creates for each ship containing the various loadouts. These files are located in EFTs `Setups` directory, and may be imported via `File > Import Fittings`
 
 ### XML
-The EVE client can export saved fits directly to `.xml` files on the players computer in the `<user>/Documents/EVE/fittings` directory. To use this feature in EVE, go to the Fitting Management window and click the `Export` button. Fromt here, select one or more fits, type a file name, and click `Export`. Fromt here, you can either open the file and past the contents into Pyfa, or go to `File > Import Fittings`
+The EVE client can export saved fits directly to `.xml` files on the players computer in the `<user>/Documents/EVE/fittings` directory. To use this feature in EVE, go to the Fitting Management window and click the `Export` button. From t here, select one or more fits, type a file name, and click `Export`. From there, you can either open the file and past the contents into Pyfa, or go to `File > Import Fittings`
 
 ### DNA
 The DNA format is mostly used by the EVE client as a way of sharing a fit using as little space as possible, however you may run into it from time to time when one-liners are preferred.
