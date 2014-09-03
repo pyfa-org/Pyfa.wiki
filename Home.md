@@ -4,6 +4,7 @@ Please see [Bug Reporting](Bug-Reporting) for information on proper bug reportin
 ### User Guides
 * Feature: [HTML Export](HTML-Export)
 * Feature: [Visual Racks](Visual-Racks)
+* Feature: [Damage Profiles](Damage-Profiles)
 * Feature: [Effective DPS](Effective-DPS)
 * [Importing / Exporting options](Import-and-Export)
 * [Pyfa FAQ](FAQ)
