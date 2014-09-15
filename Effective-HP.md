@@ -11,7 +11,7 @@ It is easy to select the incoming damage pattern. The damage type values of the 
 
 ![screenshot 2014-09-15 16 45 48](https://cloud.githubusercontent.com/assets/3904767/4278545/4a8353b6-3d19-11e4-862a-48ff043fe30e.png)
 
-You can manually add patterns with the action buttons or import a list of pre-defined values from clipboard (see below).
+You can manually add patterns with the action buttons or import a list of pre-defined values from clipboard (see below). The damage pattern is not input as percentages but instead as raw damage, and the percentage of damage that each damage type contributes to the total damage output is calculated and displayed as a percentage. This means you can input 2 for Kinetic and 10 for Thermal (the damage pattern for Phased Plasma S), and it will automatically calculate to 16.7% and 83.3% respectively.
 
 To better facilitate organization, you may prepend the name of a profile with a group name in square brackets like so: `[Parent] Child`. In the context menu when selecting, the parent item will include a child sub-menu (see first image). It should be noted that this feature is not recursive: a profile names `[Parent] [Child] Grandchild` will be constructed into this menu: `Parent > [Child] Grandchild`.
 
