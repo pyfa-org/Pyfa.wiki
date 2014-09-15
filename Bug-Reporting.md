@@ -19,4 +19,4 @@ Sometimes Pyfa may crash. This is in response to something that happens in the c
 If you find that Pyfa has crashed, please try to reproduce it and note the steps leading up to the crash. There might be some information in the error log, which is located by default in `.pyfa` in the users home directory.
 
 ### Reporting
-You can report bugs either in the Pyfa thread on the EVE Online forums, or on the Pyfa issue tracker on GutHub.
+You can report bugs either in the Pyfa thread on the EVE Online forums, or on the Pyfa issue tracker on GitHub.
