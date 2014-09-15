@@ -9,17 +9,17 @@ As you can see, `(Effective)` will be displayed if there is an active resist pro
 
 ### Adding target resists
 
-You can add target resists much the same way as damage profiles: `Window > Target Resist Editor` or use the shortcut `Ctrl+R`
+You can add target resists much the same way as damage profiles: `Window > Target Resists Editor` or use the shortcut `Ctrl+R`
 
 ![editor](https://cloud.githubusercontent.com/assets/3904767/4278233/570c2e12-3d16-11e4-9830-61cbb93e6840.png)
 
 You can manually add profiles with the action buttons or import a list of pre-defined values from clipboard (see below).
 
-To better facilitate organization, you may prepend the name of a profile with a group name in square brackets like so: `[Parent] Child`. In the context menu when selecting, the parent item will include a child sub-menu (see first image). It should be noted that this feature is not recursive: a profile names `[Parent] [Child] Grandchild` will be cuntructed into this menu: `Parent > [Child] Grandchild`.
+To better facilitate organization, you may prepend the name of a profile with a group name in square brackets like so: `[Parent] Child`. In the context menu when selecting, the parent item will include a child sub-menu (see first image). It should be noted that this feature is not recursive: a profile names `[Parent] [Child] Grandchild` will be constructed into this menu: `Parent > [Child] Grandchild`.
 
 ### Predefined values
 
-Copy this to your clipboard, and select the `Import from clipboard` button in the Target Resist Editor
+Copy this to your clipboard, and select the `Import from clipboard` button in the Target Resists Editor
 
     # Data collected from http://www.reddit.com/r/Eve/comments/srq9i/resource_obtaining_the_average_damage_and/
     # Copy to clipboard, and use Target Resists Editor to import
