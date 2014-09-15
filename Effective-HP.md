@@ -6,7 +6,9 @@ It is easy to select the incoming damage pattern. The damage type values of the 
 ![screenshot 2014-09-15 16 42 33](https://cloud.githubusercontent.com/assets/3904767/4278509/e684b76a-3d18-11e4-994c-6e12e3d5ee0c.png)
 
 ### Using selected ammo
-You might want to know how your fit fares against a particular ammo type. This can easily be accomplished by right clicking the ammo in the market and selecting `Set Charge as Damage Pattern`. You may select this in the damage pattern menu by choosing `Selected Ammo`. **Note:** This pattern is saved as the "Selected Ammo" pattern in the user database and will persist on restart.
+You might want to know how your fit fares against a particular ammo type. This can easily be accomplished by right clicking the ammo in the market and selecting `Set Charge as Damage Pattern`. You may select this in the damage pattern menu by choosing `Selected Ammo`. 
+
+**Note:** This pattern is saved as the "Selected Ammo" pattern in the user database and will persist on restart.
 
 ### Adding custom damage patterns
 
