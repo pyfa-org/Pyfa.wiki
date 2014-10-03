@@ -1,4 +1,4 @@
-Pyfa can save it's user data in it's root directory rather than the user's home directory, which makes it useful if you wish to keep your saved data with your Pyfa installation (for example, on a thumb drive or Dropbox account).
+By default, pyfa saves user data in the users home directory (`~/.pyfa`, or `%USERPROFILE%\.pyfa` on Windows). pyfa can also save it's user data in it's root directory rather than the user's home directory, which makes it useful if you wish to keep your saved data with your pyfa installation (for example, on a thumb drive or Dropbox account). This option will create a new directory `saveddata` in pyfa's root firectroy, which will contain the user's database and program settings.
 
 **Note:** This is meant to keep pyfa self-contained, but is platform-specific. If you are wanting to share data between platforms, please refer to [this page](Cross-Platform-Data-Sharing).
 
