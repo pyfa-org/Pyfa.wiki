@@ -5,7 +5,7 @@ Each time EVE is updated, pyfa may need to be updated too. This document covers 
 Launch EVE client, make sure it is updated. Log in, open market window, tab with market tree to cache it.
 Use [Phobos](https://github.com/DarkFenX/Phobos) for actual data extraction: (if dumping from Singularity client, add `--server=singularity` to options) 
 
-> $ python run.py --eve="~/.wine_eve/drive_c/Program Files/CCP/EVE/" --cache="~/.wine_eve/drive_c/users/"$USER"/Local Settings/Application Data/CCP/EVE/c_program_files_ccp_eve_tranquility/" --json=~/Desktop/phobos_dump_tq"
+> $ python run.py --eve="~/.wine_eve/drive_c/Program Files/CCP/EVE/" --cache="~/.wine_eve/drive_c/users/"$USER"/Local Settings/Application Data/CCP/EVE/c_program_files_ccp_eve_tranquility/" --json=~/Desktop/phobos_dump_tq
 
 ### Convert data to sqlite database
 
