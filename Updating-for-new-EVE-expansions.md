@@ -5,11 +5,7 @@ Each time EVE is updated, pyfa may need to be updated too. This document covers 
 Launch EVE client, make sure it is updated. Log in, open market window, tab with market tree to cache it.
 Use [Phobos](https://github.com/DarkFenX/Phobos) for actual data extraction: (if dumping from Singularity client, add `--server=singularity` to options) 
 
-> $ python dumpToJson.py --eve="~/.wine_eve/drive_c/Program Files/CCP/EVE/" --cache="~/.wine_eve/drive_c/users/"$USER"/Local Settings/Application Data/CCP/EVE/c_program_files_ccp_eve_tranquility/" --json=~/Desktop/phobos_dump_tq --tables="dgmattribs|dgmeffects|dgmtypeattribs|dgmtypeeffects|dgmunits|icons|invcategories|invgroups|invmetagroups|invmetatypes|invtypes|marketProxy()_GetMarketGroups()"
-
-For now, additional step is needed to extract traits data:
-
-> $ python dumpTraits.py --eve="~/.wine_eve/drive_c/Program Files/CCP/EVE/" --cache="~/.wine_eve/drive_c/users/"$USER"/Local Settings/Application Data/CCP/EVE/c_program_files_ccp_eve_tranquility/" --json=~/Desktop/phobos_dump_tq
+> $ python run.py --eve="~/.wine_eve/drive_c/Program Files/CCP/EVE/" --cache="~/.wine_eve/drive_c/users/"$USER"/Local Settings/Application Data/CCP/EVE/c_program_files_ccp_eve_tranquility/" --json=~/Desktop/phobos_dump_tq"
 
 ### Convert data to sqlite database
 
@@ -47,76 +43,78 @@ Go through diff file. For each item with added effects, you should verify alread
 
 Here damage bonus was replaced with rate of fire bonus. So, what exactly does new effect do? To find it out, you can use trait description, but translating words into filter is ambiguous. Thus, i prefer to use small script for new [Eos](https://github.com/DarkFenX/Eos):
 
-
-
     if __name__ == "__main__":
-
+    
         import argparse
         import json
-
+    
         from eos import Eos
         from eos.const.eos import *
         from eos.data.data_handler import JsonDataHandler
-
+    
         parser = argparse.ArgumentParser(description="Figure out what actually effect does")
         parser.add_argument("-e", "--effect", type=str, required=True, help="effect name")
         args = parser.parse_args()
-
-
+    
+    
         with open('/home/dfx/src/eve/eos/data_folder/phobos/dgmattribs.json', mode='r') as file:
             dgmattribs = json.load(file)
-
+    
         with open('/home/dfx/src/eve/eos/data_folder/phobos/dgmeffects.json', mode='r') as file:
             dgmeffects = json.load(file)
-
+    
         with open('/home/dfx/src/eve/eos/data_folder/phobos/invtypes.json', mode='r') as file:
             invtypes = json.load(file)
-
+    
         with open('/home/dfx/src/eve/eos/data_folder/phobos/invgroups.json', mode='r') as file:
             invgroups = json.load(file)
-
+    
         attr_id_name = {}
         attr_id_penalized = {}
         for row in dgmattribs:
             attr_id_name[row['attributeID']] = row['attributeName']
             attr_id_penalized[row['attributeID']] = 'not penalized' if row['stackable'] else 'penalized'
-
+    
         effect_id_name = {}
         for row in dgmeffects:
             effect_id_name[row['effectID']] = row['effectName']
             if row['effectName'] == args.effect:
                 effect_id = row['effectID']
                 break
-
+    
         type_id_name = {}
         for row in invtypes:
             type_id_name[row['typeID']] = row['typeName']
-
+    
         group_id_name = {}
         for row in invgroups:
             group_id_name[row['groupID']] = row['groupName']
-
+    
         dataHandler = JsonDataHandler('/home/dfx/src/eve/eos/data_folder/phobos/')
         engine = Eos(dataHandler, name='eos', storage_path='~/src/eve/eos/data_folder/', make_default=True)
-
+    
         effect = engine._cache_handler.get_effect(effect_id)
         modifiers = effect.modifiers
         mod_counter = 1
         indent = '  '
-        print('effect {}, build status is {}'.format(args.effect, EffectBuildStatus._get_name(effect.build_status)))
+        print('effect {}.py - build status is {}'.format(args.effect.lower(), EffectBuildStatus(effect.build_status).name))
         for modifier in modifiers:
             print('{}Modifier {}:'.format(indent, mod_counter))
-            print('{0}{0}state: {1}'.format(indent, State._get_name(modifier.state)))
-            print('{0}{0}context: {1}'.format(indent, Context._get_name(modifier.context)))
+            print('{0}{0}state: {1}'.format(indent, State(modifier.state).name))
+            print('{0}{0}context: {1}'.format(indent, Context(modifier.context).name))
             print('{0}{0}srcattr: {1}'.format(indent, attr_id_name[modifier.source_attribute_id]))
-            print('{0}{0}operator: {1}'.format(indent, Operator._get_name(modifier.operator)))
+            print('{0}{0}operator: {1}'.format(indent, Operator(modifier.operator).name))
             print('{0}{0}tgtattr: {1} ({2})'.format(
                 indent,
                 attr_id_name[modifier.target_attribute_id],
                 attr_id_penalized[modifier.target_attribute_id])
             )
-            print('{0}{0}location: {1}'.format(indent, Location._get_name(modifier.location)))
-            print('{0}{0}filter type: {1}'.format(indent, FilterType._get_name(modifier.filter_type)))
+            print('{0}{0}location: {1}'.format(indent, Location(modifier.location).name))
+            try:
+                filter_type = FilterType(modifier.filter_type).name
+            except ValueError:
+                filter_type = None
+            print('{0}{0}filter type: {1}'.format(indent, filter_type))
             if modifier.filter_type is None or modifier.filter_type in (FilterType.all_, FilterType.skill_self):
                 pass
             elif modifier.filter_type == FilterType.skill:
@@ -155,7 +153,7 @@ After you've finished writing new effects, remove effects which are no longer us
 It also goes through effects' .py files and prints by which items this effect is used, which eases maintenance and testing.
 
 #### Market overrides
-Pyfa does not show vanity variations of ships. This time, few were added, e.g. Incursus Aliastra Edition. Open service/market.py and add it to ITEMS_FORCEPUBLISHED dictionary as key with False value. Pyfa won't see them this way. There're multiple other settings to control what's shown and where, but they are pretty much self-explanatory.
+Pyfa does not show some test items. Open service/market.py and add it to ITEMS_FORCEPUBLISHED dictionary as key with False value. Pyfa won't see them this way. There're multiple other settings to control what's shown and where, but they are pretty much self-explanatory.
 
 #### Versioning
 Open config.py and update version, tag, expansionName nad expansionVersion variables according to [versioning guidelines](Versioning).
