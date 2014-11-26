@@ -17,33 +17,6 @@ The EVE client can export saved fits directly to `.xml` files on the players com
 ### DNA
 The DNA format is mostly used by the EVE client as a way of sharing a fit using as little space as possible, however you may run into it from time to time when one-liners are preferred.
 
-### Chat Channel
-
-*Note:* EVE now export fits in EFT format. This option will most likely be removed
-
-pyfa supports importing both fits and linked killmails from chat. Simply `Right Click > Copy` from any EVE chat channel and paste fitting into pyfa
-
-![Copy fit from chat](imgs/dnaChatImport.png)
-
-### CREST / External Kill Link
-
-*Note:* EVE now export fits in EFT format. This option will most likely be removed.
-
-Importing from CREST public links is supported. These links can be found in the killmail dropdown menu.
-
-### Fitting Window
-
-*Note:* EVE now export fits in EFT format. This option will most likely be removed.
-
-![fittingwindow](https://cloud.githubusercontent.com/assets/3904767/3192693/47e32d6e-ece9-11e3-8ad5-4105e28bcefb.PNG)
-
-pyfa also supports importing from fits copied from fitting window, however it's a bit unintuitive as this does not copy the ship information, only the modules. Follow these steps:
-
-1. In pyfa, browse to the ship which you want to import the fit for
-2. Create new fit or select blank fit. If you select a fit with modules, pyfa will make a new fit.
-3. Select any module in the fitting window, Ctrl+A to select all, then Ctrl+C to copy. This copies the modules to the clipboard.
-4. With the fit open in pyfa, paste modules into pyfa with Ctrl+V.
-
 ## Exporting
 
 Exporting your fits is just as easy as importing. Find a fitting you want to export, hit `Ctrl+C`, and you'll be presented with options to export. The format you choose will be copied to your clipboard
