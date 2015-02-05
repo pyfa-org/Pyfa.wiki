@@ -9,12 +9,12 @@ Use [Phobos](https://github.com/DarkFenX/Phobos) for actual data extraction: (if
 
 ### Convert data to sqlite database
 
-Using eos/utils/scripts/jsonToSql.py script, convert data into suitable to pyfa format:
+Using scripts/jsonToSql.py script, convert data into suitable to pyfa format (yes, all four slashes are needed there):
 
 > $ python jsonToSql.py --json=~/Desktop/phobos_dump_tq/ --db=sqlite:////home/$USER/Desktop/eve.db
 
 ### Find out what has been changed
-Using eos/utils/scripts/itemDiff.py script, compare existing and new databases:
+Using scripts/itemDiff.py script, compare existing and new databases:
 
 > $ python3 itemDiff.py --old=../../../staticdata/eve.db --new=~/Desktop/eve.db > ~/Desktop/diff
 
