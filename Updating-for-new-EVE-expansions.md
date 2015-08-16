@@ -43,57 +43,65 @@ Go through diff file. For each item with added effects, you should verify alread
 
 Here damage bonus was replaced with rate of fire bonus. So, what exactly does new effect do? To find it out, you can use trait description, but translating words into filter is ambiguous. Thus, i prefer to use small script for new [Eos](https://github.com/DarkFenX/Eos):
 
+    # -*- coding: utf-8 -*-
+    #!/usr/bin/env python
+
     if __name__ == "__main__":
-    
         import argparse
         import json
-    
-        from eos import Eos
-        from eos.const.eos import *
+        import os.path
+
+        from eos import *
         from eos.data.data_handler import JsonDataHandler
-    
+        from eos.const.eos import *
+
+        json_path = r"path/to/phobos/dump"
+
         parser = argparse.ArgumentParser(description="Figure out what actually effect does")
         parser.add_argument("-e", "--effect", type=str, required=True, help="effect name")
         args = parser.parse_args()
-    
-    
-        with open('/home/dfx/src/eve/eos/data_folder/phobos/dgmattribs.json', mode='r') as file:
+
+        # open a few files to get human-readable names for data (EOS strictly works with numerical identifiers)
+        with open(os.path.join(json_path, "dgmattribs.json"), mode='r', encoding="utf8") as file:
             dgmattribs = json.load(file)
-    
-        with open('/home/dfx/src/eve/eos/data_folder/phobos/dgmeffects.json', mode='r') as file:
+
+        with open(os.path.join(json_path, 'dgmeffects.json'), mode='r', encoding="utf8") as file:
             dgmeffects = json.load(file)
-    
-        with open('/home/dfx/src/eve/eos/data_folder/phobos/invtypes.json', mode='r') as file:
+
+        with open(os.path.join(json_path, 'invtypes.json'), mode='r', encoding="utf8") as file:
             invtypes = json.load(file)
-    
-        with open('/home/dfx/src/eve/eos/data_folder/phobos/invgroups.json', mode='r') as file:
+
+        with open(os.path.join(json_path, 'invgroups.json'), mode='r', encoding="utf8") as file:
             invgroups = json.load(file)
-    
+
         attr_id_name = {}
         attr_id_penalized = {}
         for row in dgmattribs:
             attr_id_name[row['attributeID']] = row['attributeName']
             attr_id_penalized[row['attributeID']] = 'not penalized' if row['stackable'] else 'penalized'
-    
+
         effect_id_name = {}
         for row in dgmeffects:
             effect_id_name[row['effectID']] = row['effectName']
             if row['effectName'] == args.effect:
                 effect_id = row['effectID']
                 break
-    
+
         type_id_name = {}
-        for row in invtypes:
-            type_id_name[row['typeID']] = row['typeName']
-    
+        for _, row in invtypes.items():
+            name = row.get("typeName", None)
+            if name:
+                type_id_name[row['typeID']] = name
+
         group_id_name = {}
-        for row in invgroups:
+        for _, row in invgroups.items():
             group_id_name[row['groupID']] = row['groupName']
-    
-        dataHandler = JsonDataHandler('/home/dfx/src/eve/eos/data_folder/phobos/')
-        engine = Eos(dataHandler, name='eos', storage_path='~/src/eve/eos/data_folder/', make_default=True)
-    
-        effect = engine._cache_handler.get_effect(effect_id)
+
+        data_handler = JsonDataHandler(json_path)   # Folder with Phobos data dump
+        cache_handler = JsonCacheHandler(os.path.join(json_path, "cache", "eos_tq.json.bz2"))
+        SourceManager.add('evedata', data_handler, cache_handler, make_default=True)
+
+        effect = cache_handler.get_effect(effect_id)
         modifiers = effect.modifiers
         mod_counter = 1
         indent = '  '
@@ -101,15 +109,15 @@ Here damage bonus was replaced with rate of fire bonus. So, what exactly does ne
         for modifier in modifiers:
             print('{}Modifier {}:'.format(indent, mod_counter))
             print('{0}{0}state: {1}'.format(indent, State(modifier.state).name))
-            print('{0}{0}context: {1}'.format(indent, Context(modifier.context).name))
-            print('{0}{0}srcattr: {1}'.format(indent, attr_id_name[modifier.source_attribute_id]))
+            print('{0}{0}context: {1}'.format(indent, Scope(modifier.scope)))
+            print('{0}{0}srcattr: {1}'.format(indent, attr_id_name[modifier.src_attr]))
             print('{0}{0}operator: {1}'.format(indent, Operator(modifier.operator).name))
             print('{0}{0}tgtattr: {1} ({2})'.format(
                 indent,
-                attr_id_name[modifier.target_attribute_id],
-                attr_id_penalized[modifier.target_attribute_id])
+                attr_id_name[modifier.tgt_attr],
+                attr_id_penalized[modifier.tgt_attr])
             )
-            print('{0}{0}location: {1}'.format(indent, Location(modifier.location).name))
+            print('{0}{0}location: {1}'.format(indent, Domain(modifier.domain)))
             try:
                 filter_type = FilterType(modifier.filter_type).name
             except ValueError:
@@ -122,6 +130,8 @@ Here damage bonus was replaced with rate of fire bonus. So, what exactly does ne
             elif modifier.filter_type == FilterType.group:
                 print('{0}{0}filter value: {1}'.format(indent, group_id_name[modifier.filter_value]))
             mod_counter += 1
+
+
 
 Just make full phobos data dump for it and fix paths, and you should be fine. Now, let's run it:
 
