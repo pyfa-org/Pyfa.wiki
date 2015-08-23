@@ -1,4 +1,4 @@
-Note: this document is meant for developers. If you have no interest in pyfa development, then this doesn't offer you much
+**Note:** this document is meant for developers. If you have no interest in pyfa development, then this doesn't offer you much
 
 The update procedure for pyfa is mostly automatic: we gather the data we need from the cache, compile it into a SQLite database, and then compare the information to the current release to get a diff. However, due to legacy reasons, pyfa does not currently compile the effect information needed to understand how one item affects another.
 
