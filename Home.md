@@ -16,3 +16,4 @@ Please see [Bug Reporting](Bug-Reporting) for information on proper bug reportin
 ### Developer resources
 * [Versioning guidelines](Versioning)
 * [Updating for Expansions](Updating-for-new-EVE-expansions)
+* [Writing Effects for pyfa](Writing-Effects-in-Pyfa)
