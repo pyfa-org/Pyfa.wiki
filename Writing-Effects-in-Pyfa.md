@@ -4,7 +4,6 @@ The update procedure for pyfa is mostly automatic: we gather the data we need fr
 
 To work around this limitation of the engine, we have python files that define the various effects used in pyfa. These files can be found in the `eos/effects` directory. Each file represents one effect, and can have multiple modifications contained within. Any time a new effect is introduced into the game - usually with a new item or balance pass - or when an effect is changed (rare), we must reflect this information in the effects directory. Writing effects is a straightforward process once you get the hang of it. Even though they are written in python, it should be easy for anyone to create or modify one with a little experience.
 
-
 # Effect components
 
 ## Runtime
@@ -68,9 +67,11 @@ Filtered modifications are the exact same as direct modification, only they are 
 
 The first argument should be a lambda that returns true for items in the collection that match a filter. For example, to make a modifier that only affects laser turrets we would define our filter as `lambda mod: mod.item.group.name == "Energy Weapon"`, where `mod` is an item in the collection, and `mod.item.group.name == "Energy Weapon"` equals `True` if the module is in the Energy Weapon item group. You have to know a little about how module and item objects are represented in pyfa, so I would suggest looking at other effects and getting a feel for how they work. The next two mandatory arguments are the same as the direct modifiers: the target attribute and the source attribute. Again, you can define a stacking penalty as well.
 
-A note on ship hull bonuses: Effects that relates to ship skill bonuses (eg: 20% for every level of x skill), you **must** include the argument "skill". For example, a Retribution has 5% Small Energy Turret damage per Assault Frigate skill level, you would include the argument `skill="Assault Frigates"` in your modifier.
-
 A note on charges: Charge modifiers () use the same functions, but instead of something like `filteredItemBoost`, it would be `filteredChargeBoost`, and these are always applied to the `fit.modules` collection.
+
+## Hull Bonuses per Skill Level
+
+A note on ship hull bonuses: Effects that relates to ship skill bonuses (eg: 20% for every level of x skill), you **must** include the argument "skill". For example, a Retribution has 5% Small Energy Turret damage per Assault Frigate skill level, you would include the argument `skill="Assault Frigates"` in your modifier. 
 
 ## Additional Resources
 
@@ -84,8 +85,11 @@ Lets take a look at a simple effect, the `decreaseTargetSpeed` effect used on We
     def handler(fit, src, context):
         if "projected" not in context:
             return
-        fit.ship.boostItemAttr("maxVelocity", src.getModifiedItemAttr("speedFactor"),
-                               stackingPenalties = True)
+        fit.ship.boostItemAttr(
+            "maxVelocity", 
+			src.getModifiedItemAttr("speedFactor"),
+            stackingPenalties = True
+		)
 
 We first define that this effect can be active, which allows us to activate the item on our local fit, and also projected, which allows us to use the effect on projected fits. As stated in the explanation of types above, we define the effect as active to simply be able to activate it, however, we do not want the effect to run on our own fit (which would decrease *our* speed). Therefore, we use the context argument to filter out use cases:
 
@@ -100,8 +104,58 @@ The next block is the actual modifier. Recall that `fit` in a projected context 
 
     type = "passive"
     def handler(fit, module, context):
-        fit.modules.filteredItemBoost(lambda mod: mod.item.requiresSkill("Shield Operation") or mod.item.requiresSkill("Capital Shield Operation"),
-                                  "shieldBonus", module.getModifiedItemAttr("shieldBoostMultiplier"),
-                                  stackingPenalties=True)
+        fit.modules.filteredItemBoost(
+			lambda mod: mod.item.requiresSkill("Shield Operation") \
+			         or mod.item.requiresSkill("Capital Shield Operation"),
+            "shieldBonus", 
+			module.getModifiedItemAttr("shieldBoostMultiplier"),
+            stackingPenalties=True
+		)
 
 Here we have a passive module that uses a filter, and the module does percentage boost to Shield Boosters, which are modules, hence we used the filtered item boost on our fits' module collection:(fit.modules.filteredItemBoost). We only apply this effect to modules that require the Shield Operation or Capital Shield Operation skills, which narrows it down to only shield boosters; this is the first argument. The other arguments are the same as the last example.
+
+# EOS and `getmods.py`
+
+To help with determining what each effect does, we can use the new [EOS engine](https://github.com/DarkFenX/Eos), along with a helper script [found here](https://gist.github.com/blitzmann/e7a253ec37a67fb1c080) (make sure you edit the `json_path` to point to Phobos data dump), to find the different modifiers for a supplied effect. Do note that you need to run this script with Python 3, and also note that it may take a while for EOS to build it's modifier cache the first time you run it. 
+
+    python3 getmods.py -e shipMissileRoFMF2
+
+Here we supplied it with the `shipMissileRoFMF2`, which was a new effect introduced in Rubicon 1.3 to replace the Breachers damage bonus with a rate of fire bonus. The output tells us more about the effect:
+
+    effect shipmissilerofmf2.py (id: 5778) - build status is ok_full
+      Modifier 1:
+        state: offline
+        scope: local
+        srcattr: shipBonusMF2
+        operator: post_percent
+        tgtattr: speed (penalized)
+        location: ship
+        filter type: skill
+        filter value: Missile Launcher Operation 
+ 
+It shows that this effect is completely passive (applied regardless of item state), it takes value of `shipBonusMF2` attribute and boosts (`post_percent`) attribute `speed` of all items which have skill Missile Launcher Operation as a skill requirement. The scope tells us if it's a local modification, "projected", or "gang". Target attribute is stacking penalized, but here it doesn't make any difference, because attribute modifications coming from ship are immune to stacking penalty. Now, let's implement the effect:
+
+    $ cat eos/effects/shipmissilerofmf2.py
+    type = "passive"
+    def handler(fit, ship, context):
+        fit.modules.filteredItemBoost(
+			lambda mod: mod.item.requiresSkill("Missile Launcher Operation"),
+            "speed", 
+			ship.getModifiedItemAttr("shipBonusMF2"),
+			skill="Minmatar Frigate"
+		)
+
+Note that since this is a ship hull bonus that is tied to a skill, we also include the `skill` argument.
+
+Here is the output using the previous example of `decreaseTargetSpeed` of the Webifiers. Compare the output produced here to the effect that we discussed earlier.
+
+    effect decreasetargetspeed.py (id: 586) - build status is ok_full
+      Modifier 1:
+        state: active
+        scope: projected
+        srcattr: speedFactor
+        operator: post_percen
+        tgtattr: maxVelocity (penalized)
+        location: target
+        filter type: None
+
