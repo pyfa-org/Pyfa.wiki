@@ -1,3 +1,5 @@
+Note: this document is meant for developers. If you have no interest in pyfa development, then this doesn't offer you much
+
 The update procedure for pyfa is mostly automatic: we gather the data we need from the cache, compile it into a SQLite database, and then compare the information to the current release to get a diff. However, due to legacy reasons, pyfa does not currently compile the effect information needed to understand how one item affects another.
 
 To work around this limitation of the engine, we have python files that define the various effects used in pyfa. These files can be found in the `eos/effects` directory. Each file represents one effect, and can have multiple modifications contained within. Any time a new effect is introduced into the game - usually with a new item or balance pass - or when an effect is changed (rare), we must reflect this information in the effects directory. Writing effects is a straightforward process once you get the hang of it. Even though they are written in python, it should be easy for anyone to create or modify one with a little experience.
