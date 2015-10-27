@@ -2,6 +2,7 @@
 Please see [Bug Reporting](Bug-Reporting) for information on proper bug reporting.
 
 ### User Guides
+* Feature: [CREST](CREST)
 * Feature: [HTML Export](HTML-Export)
 * Feature: [Visual Racks](Visual-Racks)
 * Feature: [Damage Profiles](Damage-Profiles)
