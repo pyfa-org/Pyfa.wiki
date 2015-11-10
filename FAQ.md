@@ -24,6 +24,7 @@ Double check  everything - fitting, skills, implants, boosters, gang links, etc.
 * [Python 2.7](http://www.python.org/)
 * [wxPython 3.0](http://www.wxpython.org/download.php) (earlier versions starting from 2.8 may work too)
 * [SQLAlchemy](http://www.sqlalchemy.org/)
+* [Requests](python-requests.org)
 * [dateutil](https://labix.org/python-dateutil) (used for update notifications)
 * [Matplotlib](http://matplotlib.sourceforge.net/)* (for some Linux distributions, you may need to install separate wxPython bindings, such as `python-matplotlib-wx`)
 * [NumPy](http://numpy.scipy.org/)*
