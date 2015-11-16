@@ -12,7 +12,6 @@ Please see [Bug Reporting](Bug-Reporting) for information on proper bug reportin
 * [Cross-Platform Data Sharing] (Cross-Platform-Data-Sharing)
 * [Pyfa FAQ](FAQ)
 * [Getting Latest Development Version](Pyfa-devel)
-* [APPCRASH](APPCRASH-sqlalchemy-.pyd-files)
 
 ### Developer resources
 * [Versioning guidelines](Versioning)
