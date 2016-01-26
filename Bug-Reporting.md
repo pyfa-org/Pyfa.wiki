@@ -1,3 +1,5 @@
+The best way to submit a bug report is through our [issue tracker here on GitHub](https://github.com/DarkFenX/Pyfa/issues). This requires a GitHub account, but it's the easiest, most open way of communicating, and allows e-mail notifications when activity happens on your issue (which is helpful for us when we comment with troubleshooting). Alternatively, if you do not wish to open a GitHub account, bugs can be posted at our official EVE Online Thread, but be warned: it's difficult to keep track of communications there, and there may be times when developers let their accounts lapse and can't communicate on the forums at all.
+
 The number one cause of "bugs" in Pyfa is simply user error. You meant to fit the meta 5 instead of the meta 0. You forgot to update your skills. You forgot that there are fleet boosts being applied to the fit, or that you have a Wormhole effect projected. Please double check your fit, your skills, and anything that may affect these attributes. Also make sure that Pyfa is updated to the latest version.
 
 Now that we have determined that what you're experiencing is indeed unexpected, please see below how to proceed:
