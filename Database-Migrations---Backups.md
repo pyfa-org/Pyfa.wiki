@@ -1,4 +1,9 @@
-The user database is called `saveddata.db` and is located in the pyfa save directory (by default: `%userprofile%\.pyfa\` on Windows, `~/.pyfa` on Linux/OSX). This file contains everything from fits to characters to projection mappings and then some. 
+The user database is called `saveddata.db` and is located in the pyfa save directory.
+
+* Windows: `%userprofile%\.pyfa\saveddata.db` 
+* Linux/OSX: `~/.pyfa/saveddata.db`
+
+This file contains everything from fits to characters to projection mappings and then some. Also note that pyfa supports setting the save path to the root pyfa installation directory (with the `-r` flag) or to a custom location (with the `-s` flag). Please keep this in mind if you cannot find your database file.
 
 ### Migrations
 
