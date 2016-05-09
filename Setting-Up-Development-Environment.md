@@ -19,4 +19,4 @@ C:\Python27\python.exe -m pip install requests
 > https://github.com/pyfa-org/Pyfa/archive/master.zip
 
 5) Run pyfa through python interpreter:
-> C:\Python27\python.exe C:\pyfa\pyfa.py -d
+`C:\Python27\python.exe C:\pyfa\pyfa.py -d`
