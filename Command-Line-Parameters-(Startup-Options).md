@@ -4,9 +4,7 @@ These parameters are added to the command line when launching Pyfa.  You can do 
 ### Description
 If you want pyfa to store its data in root folder (same folder as executable), use this option
 ### Switches
--r
-
---root
+`-r` or `--root`
 ### Example
 `pyfa.exe -r`
 
@@ -16,9 +14,7 @@ If you want pyfa to store its data in root folder (same folder as executable), u
 ### Description
 Force usage of wxPython 2.8.
 ### Switches
--w
-
---wx28
+`-w` or `--wx28`
 ### Example
 `pyfa.exe -w`
 
@@ -28,9 +24,7 @@ Force usage of wxPython 2.8.
 ### Description
 Enables debug mode for additional logging.
 ### Switches
--d
-
---debug
+`-d` or `--debug`
 ### Example
 `pyfa.exe -d`
 
@@ -40,9 +34,7 @@ Enables debug mode for additional logging.
 ### Description
 Set Window Title
 ### Switches
--t
-
---title
+`-t` or `--title`
 ### Example
 `pyfa.exe -t "New Title For Window"`
 
@@ -52,9 +44,7 @@ Set Window Title
 ### Description
 Set the folder for savedata location.
 ### Switches
--s
-
---savepath
+`-s` or `--savepath`
 ### Example
 `pyfa.exe -s "c:\PyfaData\`
 
@@ -65,9 +55,7 @@ Set the folder for savedata location.
 Forces use of a particular language codec to run.  Used by the operating system to decode special characters in file paths.
 See: https://docs.python.org/2/library/codecs.html#standard-encodings
 ### Switches
--c
-
---codec
+`-c` or `--codec`
 ### Example
 `pyfa.exe -c "UTF32"`
 
