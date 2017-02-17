@@ -1,9 +1,4 @@
-parser.add_option("-r", "--root", action="store_true", dest="rootsavedata", help="if you want pyfa to store its data in root folder, use this option", default=False)
-parser.add_option("-w", "--wx28", action="store_true", dest="force28", help="Force usage of wxPython 2.8", default=False)
-parser.add_option("-d", "--debug", action="store_true", dest="debug", help="Set logger to debug level.", default=False)
-parser.add_option("-t", "--title", action="store", dest="title", help="Set Window Title", default=None)
-parser.add_option("-s", "--savepath", action="store", dest="savepath", help="Set the folder for savedata", default=None)
-parser.add_option("-c", "--codec", action="store", dest="codec", help="Forces use of a particular language codec to run", default=None)
+These parameters are added to the command line when launching Pyfa.  You can do this by creating a shortcut to the executable, or by launching the executable via command line and passing in the appropriate parameters.
 
 ## Save Data in Root
 # Description
