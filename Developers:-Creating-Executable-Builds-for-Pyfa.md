@@ -2,10 +2,14 @@ Currently builds are not done using `pyInstaller`.  This is simply documenting o
 
 You will need to modify the `pyfa.spec` file.  This file should always be executed from the same level as `pyfa.py`.
 
-`pathex=['C:\\Users\\Ebag333\\Documents\\GitHub\\Ebag333\\Pyfa'],`
+```
+pathex=['C:\\Users\\Ebag333\\Documents\\GitHub\\Ebag333\\Pyfa'],
+```
 `pathex` points to where your `pyfa.py` and `pyfa.spec` file lives.
 
-`icon='C:/Users/Ebag333/Documents/GitHub/Ebag333/Pyfa/dist_assets/win/pyfa.ico',`
+```
+icon='C:/Users/Ebag333/Documents/GitHub/Ebag333/Pyfa/dist_assets/win/pyfa.ico',
+```
 `icon` can be found twice. Modify both locations.  Make sure to point to the correct distribution icon.
 
 ```
