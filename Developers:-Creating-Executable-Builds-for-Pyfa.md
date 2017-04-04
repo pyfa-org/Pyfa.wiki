@@ -77,6 +77,6 @@ pip install -r requirements.txt
 pip install -r requirements_build_windows.txt
 ```
 
-##Build Process
+## Build Process
 1. From within the same directory as `pyfa.py` and `pyfa.spec` run:
 `pyinstaller.exe --clean --noconfirm --windowed --upx-dir=.\scripts\upx.exe pyfa.spec`
