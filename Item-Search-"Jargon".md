@@ -25,7 +25,7 @@ For example, searching for `cpu 2`:
 
 ## Configuration
 
-The jargon table that Pyfa consults is stored at `%USERPROFILE%\.pyfa\jargon.yaml` (Windows), or `~/.pyfa/jargon.yaml` (Mac/Linux). It is a simple 1-to-1 mapping of jargon terms to expended strings. The order does not matter, but is alphabetical by default. Both jargon terms and their expansions are case-insensitive.
+The jargon table that Pyfa consults is stored at `%USERPROFILE%\.pyfa\jargon.yaml` (Windows), or `~/.pyfa/jargon.yaml` (Mac/Linux). It is a simple 1-to-1 mapping of jargon terms to expanded searches. The order does not matter, but is alphabetical by default. Both jargon terms and their expansions are case-insensitive.
 
 To add your own jargon, simply add new lines to the file. For example, if you wanted `ogb` to get expanded into `command burst`, you can add the following line to the file using an editor such as Notepad++:
 
