@@ -8,6 +8,7 @@ Please see [Bug Reporting](Bug-Reporting) for information on proper bug reportin
 * Feature: [Damage Profiles](Damage-Profiles)
 * Feature: [Effective HP](Effective-HP)
 * Feature: [Effective DPS](Effective-DPS)
+* Feature: [Item Search "Jargon"](Item Search "Jargon")
 * [Importing / Exporting options](Import-and-Export)
 * [Cross-Platform Data Sharing] (Cross-Platform-Data-Sharing)
 * [Pyfa FAQ](FAQ)
