@@ -45,4 +45,5 @@ This feature is relatively new, and has a variety of possible future possible im
 
 * A GUI for viewing/adding/removing jargon entries
 * Multi-meaning jargon (e.g. `dcu` meaning "damage control" and "drone control unit")
+* Better error handling for invalid formatting/data in the jargon file
 * Magic unicorns
