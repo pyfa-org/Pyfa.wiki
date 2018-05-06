@@ -13,6 +13,7 @@ C:\Python27\python.exe -m pip install --upgrade pip
 C:\Python27\python.exe -m pip install sqlalchemy
 C:\Python27\python.exe -m pip install dateutils
 C:\Python27\python.exe -m pip install requests
+C:\Python27\python.exe -m pip install logbook
 ```
 
 4) Download current pyfa source code and extract:
