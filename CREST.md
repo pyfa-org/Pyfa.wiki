@@ -1,3 +1,5 @@
+NOTE: CREST support has been dropped by CCP, this article is deprecated. 
+
 With EVE Online: Parallax, CCP finally implemented writable CREST support, and the first endpoint to utilize this feature is the fitting resource. Third-party applications can now communicate directly with EVE Online via the CREST fitting resource, allowing users to browse their saved fittings, upload new ones, and delete old ones, all from within the third-party application.
 
 pyfa supports these new CREST features. There are two different modes of action that can be selected in the preferences: implicit (default), or user-defined.
