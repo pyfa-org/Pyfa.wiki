@@ -98,7 +98,7 @@ Tactical Shield Manipulation I
 
 #### Minmatar
 ```
-Gallente Industrial I
+Minmatar Industrial I
 Controlled Bursts I
 Hull Upgrades III
 Mechanics III
