@@ -66,6 +66,8 @@ Weapon Upgrades II
 #### Amarr
 ```
 Amarr Industrial I
+Amarr Frigate I
+Small Energy Turret I
 Controlled Bursts II
 Hull Upgrades III
 Mechanics III
@@ -77,6 +79,8 @@ Tactical Shield Manipulation I
 #### Caldari
 ```
 Caldari Industrial I
+Caldari Frigate I
+Small Hybrid Turret I
 Controlled Bursts II
 Hull Upgrades II
 Mechanics II
@@ -88,6 +92,8 @@ Tactical Shield Manipulation II
 #### Gallente
 ```
 Gallente Industrial I
+Gallente Frigate I
+Small Hybrid Turret I
 Controlled Bursts II
 Hull Upgrades III
 Mechanics III
@@ -99,6 +105,8 @@ Tactical Shield Manipulation I
 #### Minmatar
 ```
 Minmatar Industrial I
+Minmatar Frigate I
+Small Projectile Turret I
 Controlled Bursts I
 Hull Upgrades III
 Mechanics III
