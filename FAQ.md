@@ -21,7 +21,7 @@ This is currently not possible.
 Double check  everything - fitting, skills, implants, boosters, gang links, etc. The attributes for all ships and modules come directly from the EVE client, and most of these questions arise from user error. If you still feel that there is an issue with the way something is calculated, please post on issue on Pyfa's [issue tracker](https://github.com/DarkFenX/Pyfa/issues) (make sure that it hasn't already been reported) or in the Pyfa thread on the EVE Online forums. Please be as detailed as possible, posting your fitting, skills being used (custom, All V, etc), expected and actual result, reproduction steps, etc.
 
 ##### Requirements for Running Pyfa From Source
-* [Python 2.7](http://www.python.org/)
+* [Python 3.6](http://www.python.org/)
 * [wxPython 3.0](http://www.wxpython.org/download.php) (earlier versions starting from 2.8 may work too)
 * [SQLAlchemy](http://www.sqlalchemy.org/)
 * [Requests](http://python-requests.org)
