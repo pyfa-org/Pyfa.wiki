@@ -1,29 +1,32 @@
-**Note: this document is meant for developers. If you have no interest in pyfa development, then this doesn't offer you much**
+**Note: this document is meant for developers. If you have no interest in pyfa development, then this doesn't offer you much** 
 
 Each time EVE is updated, pyfa may need to be updated too. This document covers only the most basic activities. Please remember that sometimes more work is needed to update pyfa properly.
 
 ## Preparing the Data
 
-For this to work, you must have [Phobos](https://github.com/DarkFenX/Phobos) downloaded and extracted, as well as [reverence](https://github.com/ntt/reverence) installed. You should also switch the git branch to whichever one has the database that you want to compare to. And finally, you should open the EVE client and tab to the market to cache it. This ensures that you have proper data in your cache. 
+For this to work, you must have [Phobos](https://github.com/DarkFenX/Phobos) downloaded and extracted, as well as [reverence](https://github.com/ntt/reverence) installed. You should also switch the git branch to whichever one has the database that you want to compare to. And finally, you should open the EVE client and tab to the market to cache it. This ensures that you have proper data in your cache. Additionally, these instructions are specifically targeted using a Windows operating. Some steps below will not work with other operating systems due to their dependance on a few `.pyd` files from the client. 
 
-pyfa has a script located at `scripts/prep_data.py` that will do three things: dump the data using Phobos, convert the data to a SQLite database, and created a difference log of the newly created database and the one currently located at `staticdata/eve.db`.
+### Dump Data for Phobos
 
-You should invoke this script as so: `python2 prep_data.py -e C:\path\to\EVE -d C:\path\to\dump -p C:\path\to\Phobos`. Reverence should automatically find your clients cache directory and shared resource directory. If not, you can supply them with the `-c` and `-r` options respectively. Additionally, if you're trying to dump SISI data, use the `-s` flag.
+The following command will dump most data from the EVE client to a directory of your chosing. Please note that this specifically targets TQ, but should be easy enough tofigure out for SISI
 
-### Manual method
-The `prep_data.py` script simply links three processes together. If you wish to have more control over the scripts, you may call them individually. 
+Note: Python 2.7 is required for this script (this is the only script that requiress 2.x)
 
-Use `Phobos/run.py` to dump data (if dumping from Singularity client, add `--server=singularity` to options) 
+`dump_data.py.py -e E:\EVE\SharedCache\tq -d C:\path\to\dump -p C:\path\to\Phobos -r E:\EVE\SharedCache\ -c C:\path\to\cache`
 
-    python run.py --eve="~/.wine_eve/drive_c/Program Files/CCP/EVE/" --cache="~/.wine_eve/drive_c/users/"$USER"/Local Settings/Application Data/CCP/EVE/c_program_files_ccp_eve_tranquility/" --json=~/Desktop/phobos_dump_tq
+The `-c` flag may or may not be required. I find it's always best to include it, otherwise reverence may have issues finding your cache. The cache is usually located in a directory that looks like this:
 
-Using `scripts/jsonToSql.py` script, convert data into suitable to pyfa format (yes, all four slashes are needed there):
+`C:\Users\<user>\AppData\Local\CCP\EVE\e_eve_sharedcache_tq_tranquility`
 
-    python jsonToSql.py --json=~/Desktop/phobos_dump_tq/ --db=sqlite:////home/$USER/Desktop/eve.db
+where `e_eve_sharedcache_tq_tranquility` is a normalized path to the shared cache
 
-Using `scripts/itemDiff.py` script, compare existing and new databases:
+### Dump icons data
 
-    python itemDiff.py --old=../../../staticdata/eve.db --new=~/Desktop/eve.db > ~/Desktop/diff
+CCP changed how they store icon definitions on the client, and reverenced has yet to be updated to support it. Until it's been updated, or a better method is developed, the best way is to download the SDE from [EVE: Developers](https://developers.eveonline.com/resource/resources). Copy the `icons.yaml` files intop the `scripts/` directory, and run the `sdeReadIcons.py` script. This should output an `icons.json` file. Move this file to the Phobos dump directory.
+
+### Compile data
+
+Now that we have the json files needed to generate the database, run `compile_data.py -d C:\path\to\dump`.
 
 ## pyfa Update
 
@@ -59,6 +62,14 @@ It also goes through effects' .py files and prints by which items this effect is
 ### Market overrides
 There may be cases when test items used in EVE end up in the dump. pyfa should not show these. In these cases, open `service/market.py` and add it to `ITEMS_FORCEPUBLISHED` dictionary as key with False value. There are multiple other settings to control what's shown and where, and they are pretty much self-explanatory.
 
+### Icons and Renders
+
+To update icons, run the following command. It will go through the EVE client files and extract the various icons needs for ships and modules, resize them to the correct dimensions, and add them to the proper directories.
+
+Please note that this **will not** work on non-Windows operating systems, due to it's reliance on `.pyd` files from the client
+ 
+`icons_update.py -i C:\path\to\dump\icons.json -e E:\EVE\SharedCache`
+
 ### Versioning
 Open `config.py` and update `version`, `tag`, `expansionName` and `expansionVersion` variables according to [versioning guidelines](Versioning).
 
@@ -74,10 +85,20 @@ Each time before you're going to make distributive, make sure these copies are u
 
 ### Generating distributives
 
-Switch current working directory to `scripts/` of your main working copy (not the read-only clean variants), and run following command: (note that windows will strip permissions from Mac build and break the package, it's best to do this in Linux or Mac)
+#### Windows:
 
-    python dist.py -b /path/to/pyfa-ro/ -s /path/to/pyfa-skel/ -d /path/to/destination -z
+`python3 -m PyInstaller --noupx --clean --windowed --noconsole -y ./dist_assets/win/pyfa.spec`
 
-The script should name the resulting archives automatically, but for reference: naming conventions are `pyfa-<version>-<lowercased expansionName>-<expansionVersion>-<platform>.zip`. You can check already released versions for examples. If we are packaging a version that is not marked as "Stable" in `config.py`, then the git hash or a random ID will be used.
+Once PyInstaller is done generating, please move `dist_assets/win/pyfa.exe.manifest` and `dist_assets/win/Microoft.VC90.CRT.manifest` into the distribution directory `dist/pyfa`. If you don't, you're gonna have a [bad](https://github.com/pyfa-org/Pyfa/issues/1622) [time](https://github.com/pyfa-org/Pyfa/issues/1721) (if anyone knows how to integrate this into pyinstallers command, please let me know!)  
 
-Use Inno Setup with `scripts/pyfa-setup.iss` to generate an installer for eve. You will need a Windows machine for this - copy the script put script to a folder that also contains the extracted `pyfa` directory. Edit versions in script itself and run it. Rename generated file according to conventions which were described earlier.
+This directory can then be zipped to create a zipped distribution
+
+To create an installer, run `dist_assets\win\dist.py`
+  
+#### OS X:
+
+I'll have to log into my OS X machine to get these commands
+
+#### Linux:
+
+No distributable at this time. Run pyfa directly from Terminal
