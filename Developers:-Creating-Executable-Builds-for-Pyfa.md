@@ -32,16 +32,13 @@ or prepend all commands below with
 4. Install python3 if not already installed (3.6 needed)
 5. Install pip3
 ```
-apt-get install python-pip3 python3-dev build-essential 
+apt-get install python3-pip python3-dev build-essential 
 pip3 install --upgrade pip3
 pip3 install --upgrade virtualenv 
 ```
-6. Install wxPython. (If 3.0 isn't available, you can fall back to 2.8, you do not need both.)
-```
-apt-get install python-wxgtk3.0
+6. Install wxPython. 
+apt-get install python-wxgtk3.0 python-wxgtk3.0-dev
 
-apt-get install python-wxgtk2.8
-```
 7. Create a directory to place the build files.  (I used `/tmp/Pyfa_build`)
 8. Change directory to the one you created above.
 9. Upload all files into the directory (can be done via git or simply copying the files)
@@ -50,11 +47,10 @@ If you get any memory errors, use `--no-cache-dir`.
 If you get build errors (`"python setup.py egg_info" failed`) try installing `libfreetype6-dev`.
 ```
 pip3 install -r requirements.txt
-pip3 install -r requirements_build_linux.txt
 ```
 ```
 apt-get install libfreetype6-dev
-pip --no-cache-dir install -r requirements.txt
+pip3 --no-cache-dir install -r requirements.txt
 ```
 
 ## Build Process
