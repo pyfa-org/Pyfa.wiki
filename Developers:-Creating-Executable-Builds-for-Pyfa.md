@@ -29,12 +29,12 @@ or prepend all commands below with
 `sudo `
 3. Update apt-get:
 `apt-get update`
-4. Install python if not already installed (2.7 recommended)
-5. Install pip
+4. Install python3 if not already installed (3.6 needed)
+5. Install pip3
 ```
-apt-get install python-pip python-dev build-essential 
-pip install --upgrade pip 
-pip install --upgrade virtualenv 
+apt-get install python-pip3 python3-dev build-essential 
+pip3 install --upgrade pip3
+pip3 install --upgrade virtualenv 
 ```
 6. Install wxPython. (If 3.0 isn't available, you can fall back to 2.8, you do not need both.)
 ```
@@ -49,8 +49,8 @@ apt-get install python-wxgtk2.8
 If you get any memory errors, use `--no-cache-dir`.
 If you get build errors (`"python setup.py egg_info" failed`) try installing `libfreetype6-dev`.
 ```
-pip install -r requirements.txt
-pip install -r requirements_build_linux.txt
+pip3 install -r requirements.txt
+pip3 install -r requirements_build_linux.txt
 ```
 ```
 apt-get install libfreetype6-dev
