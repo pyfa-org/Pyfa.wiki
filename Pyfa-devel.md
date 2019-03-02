@@ -3,7 +3,7 @@
 ## Windows
 
 * Latest `master`: https://ci.appveyor.com/project/blitzmann/pyfa/branch/master/artifacts
-* Lastet build: https://ci.appveyor.com/project/blitzmann/pyfa/build/artifacts
+* Latest build: https://ci.appveyor.com/project/blitzmann/pyfa/build/artifacts
 
 ## macOS
 
