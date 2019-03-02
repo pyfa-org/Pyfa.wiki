@@ -1,13 +1,19 @@
-`Pyfa-devel` refers to a development version of Pyfa - one that is currently being worked on for the next release. These versions may have new features or bug fixes that may be of interest to you, or you may be interested in bug testing new things to report to the Pyfa team. This page will cover how to obtain a development copy of Pyfa.
+# Development Builds
 
-### Nightly Builds
+## Windows
 
-http://blitzmann.it.cx/pyfa-nightly/
+* Latest `master`: https://ci.appveyor.com/project/blitzmann/pyfa/branch/master/artifacts
+* Lastet build: https://ci.appveyor.com/project/blitzmann/pyfa/build/artifacts
 
-Perhaps the easiest way for most people to obtain a development copy of Pyfa is through the automated nightly builds that are maintained by Pyfa team member Sable Blitzmann. These builds are for Windows and OS X (and Linux, but this is simply packaged source files). Builds are generated every night *if there have been commits made that day*.
+## macOS
 
-### Using Source
+You can find macOS builds here:
 
-Archived source files can be downloaded from GitHub. A link to a `.zip` file can be found on the right hand navigation menu of [Pyfa's repository landing page](https://github.com/DarkFenX/Pyfa/), and is available for any commit.
+https://travis-ci.org/pyfa-org/Pyfa/branches
 
-You will need a Python 2.7 interpreter and all the requirements listed on the [FAQ](FAQ) to be able to run from source.
+It's a bit trickier as TravisCI doesn't natively support artifacts. To get the latest `master` build, click on the build ID for the master branch ()of course, if you want to try out a feature branch, you would go to that feature branch). Once at the build log, click the "Raw Log" button:
+
+![image](https://user-images.githubusercontent.com/3904767/53688558-c4fb7e80-3d13-11e9-80c9-6a171c89257c.png)
+
+Toward the very end, you will come across a `transfer.sh` link. Go to that link, and download the macOS package
+
