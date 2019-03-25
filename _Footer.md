@@ -1,1 +1,0 @@
-in lastest ubuntu, need libwebkitgtk-3.0-dev to build wxPython.
