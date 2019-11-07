@@ -55,3 +55,24 @@ def test_getFitsWithShip_RifterFit(DB, RifterFit):
     assert Fit.getFitsWithShip(587)[0][1] == 'My Rifter Fit'
     DB['db'].remove(RifterFit)
 ```
+
+### Running unit-tests and smoke-tests
+
+Switch to proper virtual environment
+```
+For cmd.exe: PyfaEnv\scripts\activate.bat
+For bash: source <venv>/bin/activate
+```
+
+Install pytest 
+```
+pip install pytest  
+```
+
+Switch to `pyfa` directory.
+
+Run tests (any will do)
+```
+python -m pytest
+py.test
+```
