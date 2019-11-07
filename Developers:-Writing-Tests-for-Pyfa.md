@@ -61,7 +61,7 @@ def test_getFitsWithShip_RifterFit(DB, RifterFit):
 Switch to proper virtual environment
 ```
 For cmd.exe: PyfaEnv\scripts\activate.bat
-For bash: source <venv>/bin/activate
+For bash: source <venv>/Scripts/activate
 ```
 
 Install pytest 
