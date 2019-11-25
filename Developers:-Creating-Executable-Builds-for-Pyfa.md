@@ -37,7 +37,9 @@ pip3 install --upgrade pip3
 pip3 install --upgrade virtualenv 
 ```
 6. Install wxPython. 
+``` bash
 apt-get install python-wxgtk3.0 python-wxgtk3.0-dev
+```
 
 7. Create a directory to place the build files.  (I used `/tmp/Pyfa_build`)
 8. Change directory to the one you created above.
