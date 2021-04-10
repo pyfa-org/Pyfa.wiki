@@ -2,7 +2,7 @@ When using Pyfa, using a "starter" character may be desirable. As Pyfa has no bu
 
 ### How to use this
 
-1. Go to the Character Editor (`Window > Character Editor (Ctrl+E)`)
+1. Go to the Character Editor (`Editors > Character Editor (Ctrl+K)`)
 2. Create a new character to contain the skills
 3. Copy base skills from below
 4. Click the small "Import Skills from Clipboard" button at the bottom right. [Reference Image](https://i.imgur.com/ONKdX0g.png)
