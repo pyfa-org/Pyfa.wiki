@@ -1,6 +1,6 @@
 ### pyfa v2.39.1 (Stable Version)
 
-<a href="https://linkify.me/nICDYyC"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/winlogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://linkify.me/nICDYyC">pyfa for Windows</a>
+<a href="https://linkify.me/HDNnZFm"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/winlogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://linkify.me/HDNnZFm">pyfa for Windows</a>
 
 <a href="https://github.com/pyfa-org/Pyfa/releases"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/maclogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/pyfa-org/Pyfa/releases">pyfa for Mac</a>
 
